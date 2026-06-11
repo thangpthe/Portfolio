@@ -1,8 +1,5 @@
 import { NAV_ITEMS } from "../data";
-import {
-  FaGithub,
-  FaLinkedin,
-} from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 interface SidebarProps {
   activeSection: string;
   menuOpen: boolean;
@@ -56,7 +53,9 @@ export function Sidebar({ activeSection, menuOpen, onNavClick }: SidebarProps) {
         >
           &lt;portfolio /&gt;
         </div>
-        <div style={{ fontSize: "11px", color: "#475569", letterSpacing: "0.1em" }}>
+        <div
+          style={{ fontSize: "11px", color: "#475569", letterSpacing: "0.1em" }}
+        >
           DEVELOPER
         </div>
       </div>
@@ -96,7 +95,14 @@ export function Sidebar({ activeSection, menuOpen, onNavClick }: SidebarProps) {
             👨‍💻
           </div>
         </div>
-        <div style={{ fontWeight: 700, fontSize: "16px", color: "#f1f5f9", marginBottom: "4px" }}>
+        <div
+          style={{
+            fontWeight: 700,
+            fontSize: "16px",
+            color: "#f1f5f9",
+            marginBottom: "4px",
+          }}
+        >
           Phung The Thang
         </div>
         <div
@@ -133,7 +139,10 @@ export function Sidebar({ activeSection, menuOpen, onNavClick }: SidebarProps) {
             onClick={() => onNavClick(item.id)}
             className={`nav-link ${activeSection === item.id ? "active" : ""}`}
           >
-            <span className="nav-icon" style={{ fontSize: "16px", width: "20px", textAlign: "center" }}>
+            <span
+              className="nav-icon"
+              style={{ fontSize: "16px", width: "20px", textAlign: "center" }}
+            >
               {item.icon}
             </span>
             {item.label}
@@ -142,7 +151,13 @@ export function Sidebar({ activeSection, menuOpen, onNavClick }: SidebarProps) {
       </nav>
 
       {/* Social Links */}
-      <div style={{ borderTop: "1px solid rgba(255,255,255,0.05)", paddingTop: "20px", marginTop: "20px" }}>
+      <div
+        style={{
+          borderTop: "1px solid rgba(255,255,255,0.05)",
+          paddingTop: "20px",
+          marginTop: "20px",
+        }}
+      >
         <div
           style={{
             fontSize: "10px",
@@ -156,38 +171,38 @@ export function Sidebar({ activeSection, menuOpen, onNavClick }: SidebarProps) {
         </div>
         <div style={{ display: "flex", gap: "8px", padding: "0 8px" }}>
           {SOCIAL_LINKS.map((s, index) => (
-  <a
-    key={index}
-    href={s.url}
-    target="_blank"
-    rel="noopener noreferrer"
-    style={{
-      width: "36px",
-      height: "36px",
-      borderRadius: "8px",
-      background: "rgba(255,255,255,0.04)",
-      border: "1px solid rgba(255,255,255,0.08)",
-      color: s.color,
-      fontSize: "18px",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      cursor: "pointer",
-      transition: "all 0.2s",
-      textDecoration: "none",
-    }}
-    onMouseEnter={(e) => {
-      e.currentTarget.style.background = "rgba(255,255,255,0.1)";
-      e.currentTarget.style.transform = "translateY(-2px)";
-    }}
-    onMouseLeave={(e) => {
-      e.currentTarget.style.background = "rgba(255,255,255,0.04)";
-      e.currentTarget.style.transform = "translateY(0)";
-    }}
-  >
-    {s.icon}
-  </a>
-))}
+            <a
+              key={index}
+              href={s.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                width: "36px",
+                height: "36px",
+                borderRadius: "8px",
+                background: "rgba(255,255,255,0.04)",
+                border: "1px solid rgba(255,255,255,0.08)",
+                color: s.color,
+                fontSize: "18px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: "pointer",
+                transition: "all 0.2s",
+                textDecoration: "none",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "rgba(255,255,255,0.1)";
+                e.currentTarget.style.transform = "translateY(-2px)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "rgba(255,255,255,0.04)";
+                e.currentTarget.style.transform = "translateY(0)";
+              }}
+            >
+              {s.icon}
+            </a>
+          ))}
         </div>
       </div>
     </aside>

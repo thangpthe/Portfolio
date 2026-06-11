@@ -131,25 +131,16 @@ body {
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
-@media (max-width: 768px) {
-  .grid-2, .grid-3 { grid-template-columns: 1fr; }
-  .sidebar { display: none; }
-  .sidebar.open {
-    display: flex;
-    position: fixed;
-    inset: 0;
-    z-index: 999;
-    background: #080d1a;
-  }
-  .main-content { margin-left: 0 !important; }
-}
-.footer-contact-grid {
+/* Contact section grid — slightly wider form column */
+.contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
+  grid-template-columns: 1fr 1.3fr;
   gap: 48px;
+  align-items: start;
 }
 
 .footer-input {
+  display: block;
   width: 100%;
   padding: 14px 16px;
   margin-bottom: 16px;
@@ -159,17 +150,45 @@ body {
   color: #e2e8f0;
   outline: none;
   font-size: 14px;
+  font-family: 'Space Grotesk', sans-serif;
   box-sizing: border-box;
+  transition: border-color 0.2s, background 0.2s;
 }
-
 .footer-input:focus {
   border-color: rgba(0, 229, 255, 0.5);
   background: rgba(0, 229, 255, 0.05);
 }
+.footer-input::placeholder {
+  color: #475569;
+}
 
+/* Footer grid — brand | nav | social */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+}
+
+/* ── Mobile ────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .footer-contact-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+  .grid-2, .grid-3, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+
+  .sidebar { display: none; }
+  .sidebar.open {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: #080d1a;
+  }
+
+  .main-content { margin-left: 0 !important; }
+
+  /* Show mobile header on small screens */
+  .mobile-header { display: flex !important; }
+
+  /* Push sections down so they aren't hidden behind the fixed header */
+  .section:first-child {
+    padding-top: 140px;
   }
 }
