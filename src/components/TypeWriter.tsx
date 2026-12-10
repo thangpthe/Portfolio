@@ -36,19 +36,9 @@ export function TypeWriter({ texts }: TypeWriterProps) {
   }, [charIdx, deleting, idx, texts]);
 
   return (
-    <span style={{ color: "#00e5ff" }}>
+    <span className="text-cyan-300">
       {display}
-      <span
-        style={{
-          display: "inline-block",
-          width: "2px",
-          height: "1em",
-          background: "#00e5ff",
-          marginLeft: "2px",
-          animation: "blink 1s step-end infinite",
-          verticalAlign: "middle",
-        }}
-      />
+      <span className="ml-0.5 inline-block h-[1em] w-0.5 animate-pulse align-middle bg-cyan-400" />
     </span>
   );
 }

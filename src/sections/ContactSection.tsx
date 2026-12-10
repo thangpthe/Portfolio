@@ -1,211 +1,28 @@
+import { LuArrowUpRight, LuGithub, LuLinkedin, LuMail, LuMapPin, LuSend } from "react-icons/lu";
+import { useLanguage } from "../i18n/LanguageContext";
 
-
-// const INPUT_FIELDS = ["Họ và tên", "Email của bạn"] as const;
-
-// export function ContactSection() {
-//   return (
-//     <section id="contact" className="section">
-//       <div className="container">
-//         <div className="section-title">Contact Me</div>
-//         <div className="section-divider" />
-//         <div className="grid-2" style={{ gap: "60px", alignItems: "start" }}>
-//           {/* Contact info */}
-//           <div>
-//             <p style={{ color: "#94a3b8", lineHeight: 1.8, marginBottom: "40px", fontSize: "15px" }}>
-//               Hãy liên hệ với tôi, tôi sẽ phản hồi trong vòng 24h!
-//             </p>
-//             {CONTACT_INFO.map((c) => (
-//               <div
-//                 key={c.label}
-//                 style={{
-//                   display: "flex",
-//                   alignItems: "center",
-//                   gap: "16px",
-//                   marginBottom: "20px",
-//                   padding: "16px 20px",
-//                   borderRadius: "12px",
-//                   background: "rgba(255,255,255,0.03)",
-//                   border: "1px solid rgba(255,255,255,0.07)",
-//                 }}
-//               >
-//                 <span style={{ fontSize: "22px" }}>{c.icon}</span>
-//                 <div>
-//                   <div style={{ fontSize: "11px", color: "#fff", letterSpacing: "0.08em" }}>
-//                     {c.label.toUpperCase()}
-//                   </div>
-//                   <div style={{ fontSize: "14px", color: "#fff", fontWeight: 500 }}>{c.value}</div>
-//                 </div>
-//               </div>
-//             ))}
-//           </div>
-
-//           {/* Contact form */}
-//           <div
-//             style={{
-//               padding: "36px",
-//               borderRadius: "20px",
-//               background: "rgba(255,255,255,0.03)",
-//               border: "1px solid rgba(255,255,255,0.07)",
-//             }}
-//           >
-//             {INPUT_FIELDS.map((placeholder) => (
-//               <div key={placeholder} style={{ marginBottom: "16px" }}>
-//                 <input
-//                   type={placeholder === "Email của bạn" ? "email" : "text"}
-//                   placeholder={placeholder}
-//                   style={{
-//                     width: "100%",
-//                     padding: "14px 16px",
-//                     borderRadius: "10px",
-//                     background: "rgba(255,255,255,0.05)",
-//                     border: "1px solid rgba(255,255,255,0.1)",
-//                     color: "#e2e8f0",
-//                     fontSize: "14px",
-//                     fontFamily: "'Space Grotesk', sans-serif",
-//                     outline: "none",
-//                   }}
-//                   onFocus={(e) => {
-//                     (e.target as HTMLInputElement).style.borderColor = "rgba(0,229,255,0.5)";
-//                     (e.target as HTMLInputElement).style.background = "rgba(0,229,255,0.05)";
-//                   }}
-//                   onBlur={(e) => {
-//                     (e.target as HTMLInputElement).style.borderColor = "rgba(255,255,255,0.1)";
-//                     (e.target as HTMLInputElement).style.background = "rgba(255,255,255,0.05)";
-//                   }}
-//                 />
-//               </div>
-//             ))}
-//             <div style={{ marginBottom: "16px" }}>
-//               <textarea
-//                 rows={5}
-//                 placeholder="Nội dung tin nhắn..."
-//                 style={{
-//                   width: "100%",
-//                   padding: "14px 16px",
-//                   borderRadius: "10px",
-//                   background: "rgba(255,255,255,0.05)",
-//                   border: "1px solid rgba(255,255,255,0.1)",
-//                   color: "#e2e8f0",
-//                   fontSize: "14px",
-//                   fontFamily: "'Space Grotesk', sans-serif",
-//                   outline: "none",
-//                   resize: "vertical",
-//                 }}
-//                 onFocus={(e) => {
-//                   (e.target as HTMLTextAreaElement).style.borderColor = "rgba(0,229,255,0.5)";
-//                   (e.target as HTMLTextAreaElement).style.background = "rgba(0,229,255,0.05)";
-//                 }}
-//                 onBlur={(e) => {
-//                   (e.target as HTMLTextAreaElement).style.borderColor = "rgba(255,255,255,0.1)";
-//                   (e.target as HTMLTextAreaElement).style.background = "rgba(255,255,255,0.05)";
-//                 }}
-//               />
-//             </div>
-//             <button className="btn-primary" style={{ width: "100%", justifyContent: "center" }}>
-//               Gửi tin nhắn 
-//             </button>
-//           </div>
-//         </div>
-//       </div>
-//     </section>
-//   );
-// }
-const CONTACT_INFO = [
-  { icon: "📧", label: "Email", value: "phungthethang1607@gmail.com" },
-  { icon: "📱", label: "Phone", value: "0347826929" },
-  { icon: "📍", label: "Location", value: "Hà Nội, Việt Nam" },
+const CONTACT_ITEMS = [
+  { key: "email", value: "phungthethang1607@gmail.com", href: "mailto:phungthethang1607@gmail.com", icon: LuMail },
+  { key: "location", value: "Ha Noi, Vietnam", icon: LuMapPin },
 ];
 
-const INPUT_FIELDS = ["Họ và tên", "Email của bạn"] as const;
-
 export function ContactSection() {
-  return (
-    <section id="contact" className="section">
-      <div className="container">
-        <div className="section-title">Contact Me</div>
-        <div className="section-divider" />
-        <div className="contact-grid">
-          {/* Contact info */}
-          <div>
-            <p style={{ color: "#94a3b8", lineHeight: 1.8, marginBottom: "40px", fontSize: "15px" }}>
-              Hãy liên hệ với tôi, tôi sẽ phản hồi trong vòng 24h!
-            </p>
-            {CONTACT_INFO.map((c) => (
-              <div
-                key={c.label}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "16px",
-                  marginBottom: "16px",
-                  padding: "16px 20px",
-                  borderRadius: "12px",
-                  background: "rgba(255,255,255,0.03)",
-                  border: "1px solid rgba(255,255,255,0.07)",
-                }}
-              >
-                <span style={{ fontSize: "22px", flexShrink: 0 }}>{c.icon}</span>
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: "11px", color: "#64748b", letterSpacing: "0.08em", marginBottom: "2px" }}>
-                    {c.label.toUpperCase()}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: "14px",
-                      color: "#e2e8f0",
-                      fontWeight: 500,
-                      wordBreak: "break-word",
-                    }}
-                  >
-                    {c.value}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Contact form */}
-          <div
-            style={{
-              padding: "32px",
-              borderRadius: "20px",
-              background: "rgba(255,255,255,0.03)",
-              border: "1px solid rgba(255,255,255,0.07)",
-            }}
-          >
-            {INPUT_FIELDS.map((placeholder) => (
-              <input
-                key={placeholder}
-                type={placeholder === "Email của bạn" ? "email" : "text"}
-                placeholder={placeholder}
-                className="footer-input"
-              />
-            ))}
-            <textarea
-              rows={5}
-              placeholder="Nội dung tin nhắn..."
-              className="footer-input"
-              style={{ resize: "vertical" }}
-            />
-            <button className="btn-primary" style={{ width: "100%", justifyContent: "center" }}>
-              Gửi tin nhắn
-            </button>
-          </div>
+  const { t } = useLanguage();
+  return <section id="contact" className="px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24 xl:px-16">
+    <div className="mx-auto w-full max-w-7xl">
+      <div className="mb-10 max-w-3xl border-l-2 border-cyan-400 pl-5"><h2 className="text-4xl font-bold leading-tight tracking-tight text-slate-50 sm:text-6xl">{t("nav.contact")}</h2></div>
+      <div className="grid items-start gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+        <div className="space-y-3">
+          {CONTACT_ITEMS.map(({ key, value, href, icon: Icon }) => <div key={key} className="group flex items-center gap-4 rounded-xl border border-slate-700/60 bg-slate-900/50 p-4 transition hover:border-cyan-400/40 hover:bg-slate-900"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-cyan-400/10 text-cyan-300"><Icon size={19} /></span><div className="min-w-0"><div className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-500">{t(key as "email" | "location")}</div>{href ? <a className="break-words text-sm text-slate-200 hover:text-cyan-300" href={href}>{value}</a> : <span className="text-sm text-slate-200">{value}</span>}</div></div>)}
+          <div className="mt-5 pt-2"><p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-500">{t("social")}</p><div className="flex flex-wrap gap-3"><a className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 transition hover:border-cyan-400/40 hover:text-cyan-300" href="https://github.com/thangpthe" target="_blank" rel="noreferrer"><LuGithub size={16} /> GitHub <LuArrowUpRight size={14} /></a><a className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 transition hover:border-cyan-400/40 hover:text-cyan-300" href="https://www.linkedin.com/in/thang-phung-the-4a4179277" target="_blank" rel="noreferrer"><LuLinkedin size={16} /> LinkedIn <LuArrowUpRight size={14} /></a></div></div>
         </div>
-
-        <div
-          style={{
-            marginTop: "60px",
-            paddingTop: "24px",
-            borderTop: "1px solid rgba(255,255,255,0.05)",
-            textAlign: "center",
-            color: "#64748b",
-            fontSize: "13px",
-          }}
-        >
-          Made with ❤ by @thethang · {new Date().getFullYear()}
-        </div>
+        <form className="grid w-full gap-5 rounded-2xl border border-slate-700/70 bg-gradient-to-br from-slate-900 to-slate-950 p-5 shadow-2xl shadow-black/20 sm:p-8" action="mailto:phungthethang1607@gmail.com" method="post" encType="text/plain">
+          <div className="flex items-center justify-between pb-1"><p className="text-lg font-semibold text-slate-100">{t("message")}</p><LuSend className="text-cyan-300" size={22} /></div>
+          <div className="grid gap-5 sm:grid-cols-2"><label className="grid gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">{t("name")}<input className="min-h-14 rounded-lg border border-slate-700 bg-slate-950/70 px-4 text-sm font-sans font-normal normal-case tracking-normal text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10" id="name" name="name" placeholder={t("namePlaceholder")} required /></label><label className="grid gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">{t("email")}<input className="min-h-14 rounded-lg border border-slate-700 bg-slate-950/70 px-4 text-sm font-sans font-normal normal-case tracking-normal text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10" id="email" name="email" type="email" placeholder="you@example.com" required /></label></div>
+          <label className="grid gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">{t("message")}<textarea className="min-h-48 resize-y rounded-lg border border-slate-700 bg-slate-950/70 px-4 py-4 text-sm font-sans font-normal normal-case tracking-normal text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/10" id="message" name="message" placeholder={t("messagePlaceholder")} required /></label>
+          <button className="inline-flex min-h-14 items-center justify-center gap-2 rounded-lg bg-cyan-400 px-5 text-sm font-bold text-slate-950 transition hover:bg-cyan-300" type="submit">{t("sendEmail")} <LuArrowUpRight size={17} /></button>
+        </form>
       </div>
-    </section>
-  );
+    </div>
+  </section>;
 }

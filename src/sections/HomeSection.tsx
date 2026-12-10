@@ -1,146 +1,17 @@
 import { TypeWriter } from "../components/TypeWriter";
+import { useLanguage } from "../i18n/LanguageContext";
+import avatar from "../assets/avatar.jpg";
 
-interface HomeSectionProps {
-  onScrollTo: (id: string) => void;
-}
-
-const TYPEWRITER_TEXTS = [
-  "Full-Stack Developer",
-  "ReactJS",
-  "NodeJS",
-  "MongoDB",
-];
-
-const STATS = [
-  { value: "6 tháng", label: "Kinh nghiệm" },
-  { value: "3", label: "Projects hoàn thành" },
-];
+interface HomeSectionProps { onScrollTo: (id: string) => void; }
+const TYPEWRITER_TEXTS = ["Full-Stack Developer", "ReactJS", "NodeJS", "MongoDB"];
 
 export function HomeSection({ onScrollTo }: HomeSectionProps) {
-  return (
-    <section
-      id="home"
-      className="section"
-      style={{
-        display: "flex",
-        alignItems: "center",
-        position: "relative",
-        overflow: "hidden",
-      }}
-    >
-      {/* Background grid */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          backgroundImage:
-            "linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
-      />
-      <div className="container" style={{ position: "relative", animation: "fadeInUp 0.8s ease forwards" }}>
-        {/* Available badge */}
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px",
-            padding: "6px 16px",
-            borderRadius: "99px",
-            background: "rgba(0,229,255,0.08)",
-            border: "1px solid rgba(0,229,255,0.2)",
-            fontSize: "12px",
-            color: "#00e5ff",
-            fontFamily: "'JetBrains Mono', monospace",
-            marginBottom: "28px",
-            letterSpacing: "0.05em",
-          }}
-        >
-          <span
-            style={{
-              width: "6px",
-              height: "6px",
-              borderRadius: "50%",
-              background: "#00e5ff",
-              animation: "blink 1s infinite",
-            }}
-          />
-          AVAILABLE FOR WORK
-        </div>
-
-        {/* Heading */}
-        <h1
-          style={{
-            fontSize: "clamp(36px, 7vw, 72px)",
-            fontWeight: 800,
-            lineHeight: 1.1,
-            letterSpacing: "-0.03em",
-            marginBottom: "16px",
-            color:"#fff"
-          }}
-        >
-          Xin chào, tôi là{" "}
-          <span
-            style={{
-              background: "linear-gradient(135deg, #00e5ff, #7c3aed, #00e5ff)",
-              backgroundSize: "200% 200%",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              animation: "gradient-shift 3s ease infinite",
-            }}
-          >
-            Dev
-          </span>
-        </h1>
-
-        {/* Typewriter */}
-        <div
-          style={{
-            fontSize: "clamp(18px, 3vw, 28px)",
-            fontWeight: 400,
-            marginBottom: "24px",
-            color: "#94a3b8",
-            height: "40px",
-          }}
-        >
-          <TypeWriter texts={TYPEWRITER_TEXTS} />
-        </div>
-
-        {/* Description */}
-        <p
-          style={{
-            fontSize: "16px",
-            color: "#64748b",
-            maxWidth: "520px",
-            lineHeight: 1.8,
-            marginBottom: "40px",
-          }}
-        >
-          Tôi xây dựng các ứng dụng web hiện đại với ReactJS, NextJS và NodeJS.
-        </p>
-
-        {/* CTA Buttons */}
-
-        {/* Stats */}
-        <div style={{ display: "flex", gap: "40px", marginTop: "64px", flexWrap: "wrap" }}>
-          {STATS.map((s) => (
-            <div key={s.label}>
-              <div
-                style={{
-                  fontSize: "32px",
-                  fontWeight: 800,
-                  color: "#00e5ff",
-                  fontFamily: "'JetBrains Mono', monospace",
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                {s.value}
-              </div>
-              <div style={{ fontSize: "13px", color: "#475569", marginTop: "2px" }}>{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  const { t } = useLanguage();
+  return <section id="home" className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden px-4 py-20 sm:px-6 sm:py-24 lg:px-10 lg:py-28 xl:px-16">
+    <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_70%_35%,rgba(0,217,245,.12),transparent_28%),linear-gradient(135deg,#070b13,#0d1422)]" />
+    <div className="mx-auto grid w-full max-w-7xl items-center gap-16 lg:grid-cols-[1.1fr_.9fr] lg:gap-24">
+      <div className="relative"><p className="mb-6 flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[.2em] text-cyan-300"><span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_0_5px_rgba(0,217,245,.12)]" />{t("available")}</p><h1 className="mb-6 max-w-4xl text-5xl font-extrabold leading-[.98] tracking-[-.07em] text-slate-50 sm:text-7xl lg:text-8xl">{t("hello")} <span className="block text-transparent [-webkit-text-stroke:1px_#00d9f5]">Phung The Thang.</span></h1><div className="mb-5 border-l-2 border-blue-400 pl-4 font-mono text-xl font-semibold text-cyan-300 sm:text-2xl"><TypeWriter texts={TYPEWRITER_TEXTS} /></div><p className="mb-8 max-w-2xl text-base leading-8 text-slate-400">{t("intro")}</p><div className="flex flex-wrap gap-3"><button className="rounded-lg bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-300" onClick={() => onScrollTo("projects")}>{t("viewProjects")} ↗</button><a className="rounded-lg border border-cyan-400/40 px-5 py-3 text-sm font-bold text-cyan-300 transition hover:-translate-y-0.5 hover:bg-cyan-400/10" href="#contact">{t("contactMe")}</a></div></div>
+      <div className="relative flex min-h-80 items-center justify-center lg:min-h-[28rem]"><div className="absolute h-64 w-64 rounded-full border border-cyan-400/20 sm:h-80 sm:w-80" /><div className="absolute h-80 w-80 animate-[spin_18s_linear_infinite] rounded-full border border-dashed border-blue-400/15 sm:h-[26rem] sm:w-[26rem]" /><div className="group relative rounded-full bg-gradient-to-br from-cyan-300 via-blue-500 to-cyan-400 p-1 shadow-2xl shadow-cyan-400/20 transition duration-700 hover:scale-105 hover:rotate-2"><div className="absolute -inset-3 -z-10 rounded-full bg-cyan-400/10 blur-xl transition duration-700 group-hover:bg-cyan-400/25" /><img className="h-56 w-56 rounded-full object-cover transition duration-700 group-hover:scale-105 sm:h-72 sm:w-72" src={avatar} alt="Phung The Thang" /></div></div>
+    </div>
+  </section>;
 }
