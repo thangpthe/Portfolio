@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 
 export type Language = "vi" | "en";
 
-const COPY = {
+const COPY: Record<Language, Record<string, string>> = {
   vi: {
     "nav.home": "Trang chủ", "nav.about": "Giới thiệu", "nav.skills": "Kỹ năng", "nav.projects": "Dự án", "nav.contact": "Liên hệ",
     navigation: "ĐIỀU HƯỚNG", social: "MẠNG XÃ HỘI", developer: "DEVELOPER", available: "Sẵn sàng nhận việc",
@@ -28,7 +28,7 @@ const COPY = {
     frontend: "Frontend Development", backend: "Backend Development", database: "Database", stackEyebrow: "Technology stack", stackTitle: "The tools I use to turn ideas into products.", stackLede: "A practical stack focused on building web experiences that are fast, clear, and easy to grow.",
     contactEyebrow: "Get in touch", contactTitle: "Let's create something useful together.", contactLede: "Have an idea, an opportunity, or just want to talk product? I'd be happy to hear from you.",
     name: "Full name", email: "Email", message: "Message", sendEmail: "Send email", namePlaceholder: "Jane Doe", messagePlaceholder: "What would you like to discuss?", location: "Location",
-    footerCopy: "A Full-Stack Developer passionate about building beautiful products and thoughtful experiences.", madeWith: "Built with care by",
+    footerCopy: "A Full-Stack Developer passionate about building beautiful products and thoughtful experiences.", madeWith: "Built with care by", formSuccess: "Thanks! Your message has been sent.", formError: "Something went wrong while sending your message. Please try again.", sending: "Sending...",
   },
 } as const;
 
@@ -36,9 +36,9 @@ type CopyKey = keyof typeof COPY.en;
 const LanguageContext = createContext<{ language: Language; setLanguage: (language: Language) => void; t: (key: CopyKey) => string } | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>(() => (localStorage.getItem("portfolio-language") as Language) || "vi");
+  const [language, setLanguage] = useState<Language>(() => (localStorage.getItem("portfolio-language") as Language) || "en");
   useEffect(() => { localStorage.setItem("portfolio-language", language); }, [language]);
-  const value = useMemo(() => ({ language, setLanguage, t: (key: CopyKey) => COPY[language][key] }), [language]);
+  const value = useMemo(() => ({ language, setLanguage, t: (key: CopyKey) => COPY[language][key] ?? COPY.en[key] }), [language]);
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
