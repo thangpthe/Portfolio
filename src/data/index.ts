@@ -1,7 +1,7 @@
 import type { NavItem, Project } from "../types";
 import rabbitImg from "../assets/rabbit.png";
 import hotelImg from "../assets/hotel.png";
-import threadImg from "../assets/thread.png";
+import cmsbuilderImg from "../assets/cmsbuilder.png";
 
 export const NAV_ITEMS: NavItem[] = [
   { id: "home", label: "Home", icon: "⌂" },
@@ -26,11 +26,11 @@ export const PROJECTS: Project[] = [
     image: hotelImg,
   },
   {
-    title: "Thread Clone",
-    description: "Ứng dụng mạng xã hội Thread.",
-    tech: ["TypeScript", "NextJS", "PostgreSQL", "TailwindCSS"],
-    link: "https://threads-clone-gules-theta.vercel.app",
-    image: threadImg,
+    title: "CMSBuilder",
+    description: "Nền tảng xây dựng và quản lý nội dung.",
+    tech: ["FastAPI", "PostgreSQL", "TailwindCSS", "ReactJS"],
+    link: "https://github.com/thangpthe/CMSBuilder",
+    image: cmsbuilderImg,
   },
   {
     title: "Trustify Social Review",
