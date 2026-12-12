@@ -1,18 +1,46 @@
 import { NAV_ITEMS } from "../data";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import type { IconType } from "react-icons";
+import { LuCode, LuFolderKanban, LuHouse, LuMail, LuUserRound } from "react-icons/lu";
 import { LanguageToggle } from "./LanguageToggle";
 import { useLanguage } from "../i18n/LanguageContext";
 
-interface SidebarProps { activeSection: string; menuOpen: boolean; onNavClick: (id: string) => void; }
+const NAV_ICONS: Record<string, IconType> = {
+  home: LuHouse,
+  about: LuUserRound,
+  skills: LuCode,
+  projects: LuFolderKanban,
+  contact: LuMail,
+};
 
-export function Sidebar({ activeSection, menuOpen, onNavClick }: SidebarProps) {
+interface SidebarProps {
+  activeSection: string;
+  onNavClick: (id: string) => void;
+}
+
+export function Sidebar({ activeSection, onNavClick }: SidebarProps) {
   const { t } = useLanguage();
-  return <aside className={`fixed inset-x-0 top-0 z-40 hidden h-20 border-b border-slate-700/30 bg-[#070b13]/90 px-6 backdrop-blur-xl md:block ${menuOpen ? "max-md:top-16 max-md:block max-md:h-auto" : ""}`}>
-    <div className="mx-auto flex h-full max-w-7xl items-center gap-8 max-md:flex-col max-md:items-stretch max-md:py-5">
-      <button onClick={() => onNavClick("home")} className="shrink-0 text-left"><span className="block font-mono text-lg font-bold text-cyan-400">&lt;portfolio /&gt;</span><span className="block font-mono text-[10px] tracking-[.2em] text-slate-500">{t("developer")}</span></button>
-      <div className="hidden items-center gap-3 xl:flex"><span className="text-sm font-semibold text-slate-100">Phung The Thang</span></div>
-      <nav className="ml-auto flex items-center gap-1 max-md:ml-0 max-md:flex-col max-md:items-stretch" aria-label="Primary navigation">{NAV_ITEMS.map((item) => <button key={item.id} onClick={() => onNavClick(item.id)} className={`rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${activeSection === item.id ? "bg-cyan-400/10 text-cyan-300" : "text-slate-400 hover:bg-slate-800/70 hover:text-slate-100"}`}><span className="mr-1.5 text-cyan-400/80" aria-hidden="true">{item.icon}</span>{t(`nav.${item.id}` as "nav.home")}</button>)}</nav>
-      <div className="flex items-center gap-3"><a className="hidden text-lg text-slate-400 transition-colors hover:text-cyan-300 sm:block" aria-label="GitHub" href="https://github.com/thangpthe" target="_blank" rel="noreferrer"><FaGithub /></a><a className="hidden text-lg text-slate-400 transition-colors hover:text-cyan-300 sm:block" aria-label="LinkedIn" href="https://www.linkedin.com/in/thang-phung-the-4a4179277" target="_blank" rel="noreferrer"><FaLinkedin /></a><LanguageToggle /></div>
-    </div>
-  </aside>;
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-700/50 bg-[#070b13]/90 px-4 py-3 shadow-xl shadow-black/10 backdrop-blur-xl sm:px-6 lg:px-10">
+      <div className="mx-auto flex max-w-7xl items-center gap-4">
+        <button className="shrink-0 text-left" type="button" onClick={() => onNavClick("home")} aria-label="Go to home">
+          <div className="font-mono text-base font-bold text-cyan-300">&lt;portfolio /&gt;</div>
+          <div className="hidden font-mono text-[9px] font-semibold uppercase tracking-[.18em] text-slate-500 sm:block">{t("developer")}</div>
+        </button>
+
+        <nav className="flex min-w-0 flex-1 items-center justify-start gap-1 overflow-x-auto py-1 md:justify-center" aria-label="Primary navigation">
+          {NAV_ITEMS.map((item) => (
+            <button key={item.id} onClick={() => onNavClick(item.id)} className={`flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition sm:px-4 sm:text-sm ${activeSection === item.id ? "bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-400/15" : "text-slate-400 hover:bg-slate-800/80 hover:text-slate-100"}`}>
+              {(() => { const Icon = NAV_ICONS[item.id]; return <Icon aria-hidden="true" size={16} strokeWidth={1.8} />; })()}
+              <span>{t(`nav.${item.id}` as "nav.home")}</span>
+            </button>
+          ))}
+        </nav>
+
+        <div className="shrink-0">
+          <LanguageToggle />
+        </div>
+      </div>
+    </header>
+  );
 }

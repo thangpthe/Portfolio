@@ -1,16 +1,13 @@
 import { useLanguage } from "../i18n/LanguageContext";
+import { GB, VN } from "country-flag-icons/react/3x2";
 
 export function LanguageToggle() {
   const { language, setLanguage } = useLanguage();
-  const nextLanguage = language === "vi" ? "en" : "vi";
+
   return (
-    <button
-      className="rounded-lg border border-slate-700/60 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-slate-400 transition hover:border-cyan-400/40 hover:text-slate-100"
-      type="button"
-      aria-label={`Switch language to ${nextLanguage === "vi" ? "Vietnamese" : "English"}`}
-      onClick={() => setLanguage(nextLanguage)}
-    >
-      <span className={language === "vi" ? "text-cyan-300" : ""}>VI</span><span className="mx-1 text-slate-600">/</span><span className={language === "en" ? "text-cyan-300" : ""}>EN</span>
-    </button>
+    <div className="flex gap-2">
+      <button className={`inline-flex h-10 w-11 items-center justify-center rounded-xl border transition ${language === "vi" ? "border-cyan-400/70 bg-cyan-400/10" : "border-slate-700/60 bg-slate-900/70 opacity-60 hover:border-cyan-400/40 hover:opacity-100"}`} type="button" aria-label="Chuyển sang tiếng Việt" aria-pressed={language === "vi"} onClick={() => setLanguage("vi")} title="Tiếng Việt"><VN aria-hidden="true" className="h-4 w-6 rounded-sm" /></button>
+      <button className={`inline-flex h-10 w-11 items-center justify-center rounded-xl border transition ${language === "en" ? "border-cyan-400/70 bg-cyan-400/10" : "border-slate-700/60 bg-slate-900/70 opacity-60 hover:border-cyan-400/40 hover:opacity-100"}`} type="button" aria-label="Switch to English" aria-pressed={language === "en"} onClick={() => setLanguage("en")} title="English"><GB aria-hidden="true" className="h-4 w-6 rounded-sm" /></button>
+    </div>
   );
 }
